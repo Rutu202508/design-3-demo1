@@ -210,7 +210,7 @@ export function ResearchPage() {
       </section>
 
       {/* Patents & Innovations Section */}
-      <section className="py-20 bg-white border-t border-[#E3DEC9]">
+      <section className="py-20 pb-24 bg-white border-t border-[#E3DEC9]">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <RevealBlock className="mb-12">
             <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#9E7828] mb-2">
@@ -224,7 +224,7 @@ export function ResearchPage() {
           <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {profileData.research.patents.map((patent) => (
               <StaggerItem key={patent.id}>
-                <article className="h-full p-8 rounded-2xl bg-[#FAF8F3] border border-[#E3DEC9] hover:border-[#C69D4B] transition-colors">
+                <article className="h-full p-8 rounded-2xl bg-[#FAF8F3] border border-[#E3DEC9] hover:border-[#C69D4B] hover:-translate-y-1 transition-all duration-300">
                   <div className="flex items-center justify-between gap-4 mb-4">
                     <div className="flex items-center gap-2 text-xs text-[#576275]">
                       <FileCheck2 className="w-4 h-4 text-[#9E7828]" />

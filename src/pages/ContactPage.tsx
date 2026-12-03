@@ -87,7 +87,7 @@ export function ContactPage() {
         subtitle="For keynote speaking invitations, research collaborations, accreditation advisory, and academic correspondence."
       />
 
-      <section className="py-20 bg-[#FAF8F3]">
+      <section className="py-20 pb-24 bg-[#FAF8F3]">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             {/* Left Contact Information Cards */}

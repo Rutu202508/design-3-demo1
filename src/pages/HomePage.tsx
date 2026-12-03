@@ -180,25 +180,25 @@ export function HomePage() {
             {/* Right Portrait Showcase Column */}
             <div className="lg:col-span-5 flex items-center">
               <motion.div
-                initial={{ opacity: 0, scale: 0.96, y: 16 }}
+                initial={{ opacity: 0, scale: 0.97, y: 12 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                className="relative w-full max-w-md mx-auto lg:max-w-none lg:h-full min-h-[420px] sm:min-h-[500px]"
+                transition={{ duration: 0.75, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                className="relative w-full max-w-md mx-auto lg:max-w-none aspect-[3/4] lg:aspect-auto lg:h-full min-h-[400px] sm:min-h-[480px]"
               >
                 {/* Decorative floating champagne-gold offset frame */}
                 <motion.div
                   aria-hidden="true"
-                  animate={{ y: [0, -6, 0] }}
+                  animate={{ y: [0, -4, 0] }}
                   transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-                  className="absolute -inset-3 rounded-2xl border border-[#C69D4B]/30 pointer-events-none"
+                  className="hidden sm:block absolute -inset-2.5 rounded-2xl border border-[#C69D4B]/30 pointer-events-none"
                 />
 
-                <div className="relative h-full w-full rounded-xl overflow-hidden bg-[#13223D] border border-white/15 shadow-2xl">
+                <div className="relative h-full w-full rounded-xl overflow-hidden bg-[#13223D] border border-white/15 shadow-2xl group">
                   <SafeImage
                     src={profileData.identity.portrait}
                     alt={`${profileData.identity.name}, ${profileData.identity.designation}`}
                     loading="eager"
-                    className="w-full h-full object-cover object-top"
+                    className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                   />
                   <div
                     aria-hidden="true"
@@ -260,7 +260,7 @@ export function HomePage() {
                 <SafeImage
                   src={profileData.identity.campusImage}
                   alt="Vishwakarma Institute of Engineering and Technology Pune Campus"
-                  className="w-full h-full object-cover scale-105"
+                  className="w-full h-full object-cover"
                 />
               </ParallaxImageFrame>
               <p className="mt-3 text-xs font-serif italic text-[#576275]">
@@ -327,7 +327,7 @@ export function HomePage() {
 
           <StaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <StaggerItem>
-              <article className="h-full flex flex-col justify-between p-8 rounded-2xl bg-[#FAF8F3] border border-[#E3DEC9] hover:border-[#C69D4B] transition-colors duration-300">
+              <article className="h-full flex flex-col justify-between p-8 rounded-2xl bg-[#FAF8F3] border border-[#E3DEC9] hover:border-[#C69D4B] hover:-translate-y-1 transition-all duration-300">
                 <div>
                   <div className="w-11 h-11 rounded-xl bg-[#0B1528] text-[#E4C886] flex items-center justify-center mb-6">
                     <BookOpen className="w-5 h-5" />
@@ -354,7 +354,7 @@ export function HomePage() {
             </StaggerItem>
 
             <StaggerItem>
-              <article className="h-full flex flex-col justify-between p-8 rounded-2xl bg-[#FAF8F3] border border-[#E3DEC9] hover:border-[#C69D4B] transition-colors duration-300">
+              <article className="h-full flex flex-col justify-between p-8 rounded-2xl bg-[#FAF8F3] border border-[#E3DEC9] hover:border-[#C69D4B] hover:-translate-y-1 transition-all duration-300">
                 <div>
                   <div className="w-11 h-11 rounded-xl bg-[#0B1528] text-[#E4C886] flex items-center justify-center mb-6">
                     <Briefcase className="w-5 h-5" />
@@ -381,7 +381,7 @@ export function HomePage() {
             </StaggerItem>
 
             <StaggerItem>
-              <article className="h-full flex flex-col justify-between p-8 rounded-2xl bg-[#FAF8F3] border border-[#E3DEC9] hover:border-[#C69D4B] transition-colors duration-300">
+              <article className="h-full flex flex-col justify-between p-8 rounded-2xl bg-[#FAF8F3] border border-[#E3DEC9] hover:border-[#C69D4B] hover:-translate-y-1 transition-all duration-300">
                 <div>
                   <div className="w-11 h-11 rounded-xl bg-[#0B1528] text-[#E4C886] flex items-center justify-center mb-6">
                     <Award className="w-5 h-5" />

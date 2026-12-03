@@ -160,7 +160,7 @@ export function AboutPage() {
           <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {profileData.about.philosophyPillars.map((pillar) => (
               <StaggerItem key={pillar.index}>
-                <div className="h-full p-8 rounded-2xl bg-white border border-[#E3DEC9] hover:border-[#C69D4B] transition-colors">
+                <div className="h-full p-8 rounded-2xl bg-white border border-[#E3DEC9] hover:border-[#C69D4B] hover:-translate-y-1 transition-all duration-300">
                   <p className="font-mono text-xs text-[#9E7828] mb-3">
                     {pillar.index}. Principle
                   </p>

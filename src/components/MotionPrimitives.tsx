@@ -7,13 +7,13 @@ import {
   useTransform,
 } from 'motion/react';
 
-const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
+export const EASE_LUXURY: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 220,
-    damping: 32,
+    stiffness: 200,
+    damping: 30,
     restDelta: 0.001,
   });
 
@@ -51,11 +51,11 @@ export function PageShell({ title, description, children }: PageShellProps) {
 
   return (
     <motion.main
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -8 }}
-      transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
-      className="min-h-[calc(100vh-4rem)]"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.32, ease: EASE_LUXURY }}
+      className="flex-1 w-full min-w-0 flex flex-col"
     >
       {children}
     </motion.main>
@@ -73,14 +73,14 @@ export function RevealBlock({
   children,
   className = '',
   delay = 0,
-  yOffset = 22,
+  yOffset = 18,
 }: RevealBlockProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: yOffset }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.65, delay, ease: EASE_OUT_EXPO }}
+      viewport={{ once: true, amount: 0.06 }}
+      transition={{ duration: 0.6, delay, ease: EASE_LUXURY }}
       className={className}
     >
       {children}
@@ -103,7 +103,7 @@ export function StaggerGroup({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.1 }}
+      viewport={{ once: true, amount: 0.05 }}
       variants={{
         hidden: {},
         visible: {
@@ -129,11 +129,11 @@ export function StaggerItem({
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 20 },
+        hidden: { opacity: 0, y: 18 },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.55, ease: EASE_OUT_EXPO },
+          transition: { duration: 0.55, ease: EASE_LUXURY },
         },
       }}
       className={className}
@@ -175,7 +175,10 @@ export function AnimatedHeading({
       className={`${className} text-balance`}
     >
       {words.map((word, i) => (
-        <span key={`${word}-${i}`} className="inline-block overflow-hidden align-bottom mr-[0.26em]">
+        <span
+          key={`${word}-${i}`}
+          className="inline-block overflow-hidden align-bottom mr-[0.26em]"
+        >
           <motion.span
             className="inline-block"
             variants={{
@@ -183,7 +186,7 @@ export function AnimatedHeading({
               visible: {
                 y: '0%',
                 opacity: 1,
-                transition: { duration: 0.6, ease: EASE_OUT_EXPO },
+                transition: { duration: 0.6, ease: EASE_LUXURY },
               },
             }}
           >
@@ -204,7 +207,7 @@ interface ParallaxImageFrameProps {
 export function ParallaxImageFrame({
   children,
   className = '',
-  offset = 24,
+  offset = 16,
 }: ParallaxImageFrameProps) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -216,13 +219,16 @@ export function ParallaxImageFrame({
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, scale: 0.98 }}
+      initial={{ opacity: 0, scale: 0.985 }}
       whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.75, ease: EASE_OUT_EXPO }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.7, ease: EASE_LUXURY }}
       className={`overflow-hidden ${className}`}
     >
-      <motion.div style={{ y }} className="w-full h-full will-change-transform">
+      <motion.div
+        style={{ y }}
+        className="w-full h-full scale-[1.08] will-change-transform"
+      >
         {children}
       </motion.div>
     </motion.div>
@@ -241,7 +247,7 @@ export function AnimatedCounter({
   durationMs = 1400,
 }: AnimatedCounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.4 });
+  const isInView = useInView(ref, { once: true, amount: 0.35 });
   const [displayValue, setDisplayValue] = useState(0);
 
   useEffect(() => {
@@ -281,7 +287,7 @@ interface MagneticWrapperProps {
 export function MagneticWrapper({
   children,
   className = '',
-  strength = 0.18,
+  strength = 0.15,
 }: MagneticWrapperProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState({ x: 0, y: 0 });
@@ -307,7 +313,7 @@ export function MagneticWrapper({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       animate={{ x: pos.x, y: pos.y }}
-      transition={{ type: 'spring', stiffness: 320, damping: 22, mass: 0.5 }}
+      transition={{ type: 'spring', stiffness: 320, damping: 24, mass: 0.5 }}
       className={`inline-block ${className}`}
     >
       {children}

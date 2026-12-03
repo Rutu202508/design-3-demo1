@@ -80,7 +80,7 @@ export function CvPage() {
       </section>
 
       {/* Archival A4 Paper CV Container */}
-      <section className="py-12 sm:py-16 bg-[#EFECE4] print:bg-white print:py-0">
+      <section className="py-12 sm:py-16 pb-20 sm:pb-24 bg-[#EFECE4] print:bg-white print:py-0">
         <div className="max-w-5xl mx-auto px-4 sm:px-8 print:px-0">
           <RevealBlock>
             <article className="bg-white rounded-2xl border border-[#DED8C7] shadow-2xl shadow-[#0B1528]/8 overflow-hidden print:shadow-none print:border-0 print:rounded-none">

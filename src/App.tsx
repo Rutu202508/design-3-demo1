@@ -59,9 +59,9 @@ export default function App() {
       <BrowserRouter>
         <ScrollToTop />
         <ScrollProgressBar />
-        <div className="min-h-screen flex flex-col bg-[#FAF8F3] text-[#141B29]">
+        <div className="min-h-screen flex flex-col bg-[#FAF8F3] text-[#141B29] overflow-x-clip">
           <Navbar />
-          <div className="flex-1">
+          <div className="flex-1 flex flex-col w-full min-w-0 relative z-0">
             <AnimatedRoutes />
           </div>
           <Footer />

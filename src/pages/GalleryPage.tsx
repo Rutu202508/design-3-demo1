@@ -72,7 +72,7 @@ export function GalleryPage() {
         subtitle="Curated moments from convocations, plenary keynotes, research laboratory commissions, and industry workshops. Click any photograph to inspect full-screen."
       />
 
-      <section className="py-20 bg-[#FAF8F3]">
+      <section className="py-20 pb-24 bg-[#FAF8F3]">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <RevealBlock className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-12">
             <div>
@@ -119,11 +119,10 @@ export function GalleryPage() {
             {filteredItems.map((item, idx) => (
               <motion.article
                 key={item.id}
-                layout
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: idx * 0.05 }}
-                className="group rounded-2xl overflow-hidden bg-white border border-[#E3DEC9] hover:border-[#C69D4B] transition-colors flex flex-col"
+                transition={{ duration: 0.45, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                className="group rounded-2xl overflow-hidden bg-white border border-[#E3DEC9] hover:border-[#C69D4B] hover:-translate-y-1 transition-all duration-300 flex flex-col"
               >
                 <button
                   type="button"

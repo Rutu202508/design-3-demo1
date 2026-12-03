@@ -37,7 +37,7 @@ export function ExperiencePage() {
           <StaggerGroup className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {profileData.experience.pillars.map((pillar) => (
               <StaggerItem key={pillar.id}>
-                <article className="h-full flex flex-col justify-between p-8 sm:p-10 rounded-2xl bg-white border border-[#E3DEC9] hover:border-[#C69D4B] transition-all duration-300">
+                <article className="h-full flex flex-col justify-between p-8 sm:p-10 rounded-2xl bg-white border border-[#E3DEC9] hover:border-[#C69D4B] hover:-translate-y-1 transition-all duration-300">
                   <div>
                     <div className="flex items-start justify-between gap-6 pb-6 border-b border-[#EFECE4]">
                       <div>

@@ -44,7 +44,7 @@ export function ProjectsPage() {
         subtitle="Selected multi-year research prototypes, academic cloud infrastructure, and sustainability testbeds built with faculty, students, and industry partners."
       />
 
-      <section className="py-20 bg-[#FAF8F3]">
+      <section className="py-20 pb-24 bg-[#FAF8F3]">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <RevealBlock className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
@@ -86,7 +86,7 @@ export function ProjectsPage() {
           <StaggerGroup className="grid grid-cols-1 lg:grid-cols-2 gap-10">
             {filteredProjects.map((project) => (
               <StaggerItem key={project.id}>
-                <article className="h-full flex flex-col rounded-2xl overflow-hidden bg-white border border-[#E3DEC9] hover:border-[#C69D4B] transition-all duration-300 group">
+                <article className="h-full flex flex-col rounded-2xl overflow-hidden bg-white border border-[#E3DEC9] hover:border-[#C69D4B] hover:-translate-y-1 transition-all duration-300 group">
                   <div className="aspect-[16/10] overflow-hidden bg-[#13223D]">
                     <SafeImage
                       src={project.image}

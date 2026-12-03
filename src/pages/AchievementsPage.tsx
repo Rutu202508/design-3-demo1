@@ -36,7 +36,7 @@ export function AchievementsPage() {
           <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
             {profileData.achievements.awards.map((award) => (
               <StaggerItem key={award.id}>
-                <article className="h-full flex flex-col justify-between p-7 rounded-2xl bg-white border border-[#E3DEC9] hover:border-[#C69D4B] transition-colors">
+                <article className="h-full flex flex-col justify-between p-7 rounded-2xl bg-white border border-[#E3DEC9] hover:border-[#C69D4B] hover:-translate-y-1 transition-all duration-300">
                   <div>
                     <div className="flex items-center justify-between gap-4 mb-5">
                       <div className="w-10 h-10 rounded-xl bg-[#0B1528] text-[#E4C886] flex items-center justify-center shrink-0">
@@ -117,7 +117,7 @@ export function AchievementsPage() {
       </section>
 
       {/* Professional Memberships & Certifications */}
-      <section className="py-20 bg-[#FAF8F3]">
+      <section className="py-20 pb-24 bg-[#FAF8F3]">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
             {/* Memberships */}
