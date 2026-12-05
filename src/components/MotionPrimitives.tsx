@@ -50,15 +50,9 @@ export function PageShell({ title, description, children }: PageShellProps) {
   }, [title, description]);
 
   return (
-    <motion.main
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.32, ease: EASE_LUXURY }}
-      className="flex-1 w-full min-w-0 flex flex-col"
-    >
+    <main className="flex-1 w-full min-w-0 flex flex-col">
       {children}
-    </motion.main>
+    </main>
   );
 }
 
