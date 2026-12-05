@@ -102,23 +102,39 @@ export function CvPage() {
                     </p>
 
                     <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#D5DCE6]">
-                      <a
-                        href={`mailto:${profileData.identity.email}`}
-                        className="inline-flex items-center gap-1.5 hover:text-[#E4C886] transition-colors"
-                      >
-                        <Mail className="w-3.5 h-3.5 text-[#C69D4B]" />
-                        <span>{profileData.identity.email}</span>
-                      </a>
-                      <a
-                        href={profileData.identity.linkedinUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 hover:text-[#E4C886] transition-colors"
-                      >
-                        <Linkedin className="w-3.5 h-3.5 text-[#C69D4B]" />
-                        <span>LinkedIn Profile</span>
-                        <ArrowUpRight className="w-3 h-3" />
-                      </a>
+                      {profileData.identity.email ? (
+                        <a
+                          href={`mailto:${profileData.identity.email}`}
+                          className="inline-flex items-center gap-1.5 hover:text-[#E4C886] transition-colors"
+                        >
+                          <Mail className="w-3.5 h-3.5 text-[#C69D4B]" />
+                          <span>{profileData.identity.email}</span>
+                        </a>
+                      ) : (
+                        <span className="inline-flex items-center gap-1.5 text-[#D5DCE6]/80">
+                          <Mail className="w-3.5 h-3.5 text-[#C69D4B]" />
+                          <span>Official Email (Sample Template)</span>
+                        </span>
+                      )}
+
+                      {profileData.identity.linkedinUrl ? (
+                        <a
+                          href={profileData.identity.linkedinUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 hover:text-[#E4C886] transition-colors"
+                        >
+                          <Linkedin className="w-3.5 h-3.5 text-[#C69D4B]" />
+                          <span>LinkedIn Profile</span>
+                          <ArrowUpRight className="w-3 h-3" />
+                        </a>
+                      ) : (
+                        <span className="inline-flex items-center gap-1.5 text-[#D5DCE6]/80">
+                          <Linkedin className="w-3.5 h-3.5 text-[#C69D4B]" />
+                          <span>LinkedIn Profile (Sample Template)</span>
+                        </span>
+                      )}
+
                       <span className="inline-flex items-center gap-1.5">
                         <MapPin className="w-3.5 h-3.5 text-[#C69D4B]" />
                         <span>{profileData.identity.location}</span>

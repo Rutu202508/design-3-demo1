@@ -112,15 +112,27 @@ export function ContactPage() {
                           Official Email Address
                         </p>
                         <p className="mt-1 font-medium text-[#0B1528] break-all">
-                          {profileData.identity.email}
+                          {profileData.identity.email || 'Sample template — email not configured'}
                         </p>
-                        <a
-                          href={`mailto:${profileData.identity.email}?subject=Academic%20Correspondence%20-%20Dr.%20Aarav%20Deshmukh`}
-                          className="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0B1528] text-white text-xs font-semibold hover:bg-[#182B4D] transition-colors"
-                        >
-                          <Mail className="w-3.5 h-3.5 text-[#E4C886]" />
-                          <span>Send Email</span>
-                        </a>
+                        {profileData.identity.email ? (
+                          <a
+                            href={`mailto:${profileData.identity.email}?subject=Academic%20Correspondence%20-%20Dr.%20Aarav%20Deshmukh`}
+                            className="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0B1528] text-white text-xs font-semibold hover:bg-[#182B4D] transition-colors"
+                          >
+                            <Mail className="w-3.5 h-3.5 text-[#E4C886]" />
+                            <span>Send Email</span>
+                          </a>
+                        ) : (
+                          <button
+                            type="button"
+                            aria-disabled="true"
+                            title="Email address not configured for this sample template"
+                            className="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0B1528]/80 text-white/80 text-xs font-semibold cursor-default"
+                          >
+                            <Mail className="w-3.5 h-3.5 text-[#E4C886]" />
+                            <span>Send Email</span>
+                          </button>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -138,15 +150,27 @@ export function ContactPage() {
                         <p className="mt-1 text-sm font-medium text-[#0B1528]">
                           LinkedIn Academic &amp; Leadership Profile
                         </p>
-                        <a
-                          href={profileData.identity.linkedinUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#0B1528]/25 text-[#0B1528] text-xs font-semibold hover:border-[#C69D4B] hover:bg-[#FAF8F3] transition-colors"
-                        >
-                          <span>Connect on LinkedIn</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </a>
+                        {profileData.identity.linkedinUrl ? (
+                          <a
+                            href={profileData.identity.linkedinUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#0B1528]/25 text-[#0B1528] text-xs font-semibold hover:border-[#C69D4B] hover:bg-[#FAF8F3] transition-colors"
+                          >
+                            <span>Connect on LinkedIn</span>
+                            <ArrowUpRight className="w-3.5 h-3.5" />
+                          </a>
+                        ) : (
+                          <button
+                            type="button"
+                            aria-disabled="true"
+                            title="LinkedIn profile not configured for this sample template"
+                            className="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#0B1528]/20 text-[#0B1528]/60 text-xs font-semibold cursor-default"
+                          >
+                            <span>Connect on LinkedIn</span>
+                            <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
+                          </button>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -220,17 +244,19 @@ export function ContactPage() {
                             directly via your email client.
                           </p>
                           <div className="mt-3 flex flex-wrap gap-3">
-                            <a
-                              href={`mailto:${profileData.identity.email}?subject=${encodeURIComponent(
-                                submittedData.subject
-                              )}&body=${encodeURIComponent(
-                                `From: ${submittedData.name} (${submittedData.email})\n\n${submittedData.message}`
-                              )}`}
-                              className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-900 underline underline-offset-4"
-                            >
-                              <span>Open in Default Email App</span>
-                              <ArrowUpRight className="w-3.5 h-3.5" />
-                            </a>
+                            {profileData.identity.email && (
+                              <a
+                                href={`mailto:${profileData.identity.email}?subject=${encodeURIComponent(
+                                  submittedData.subject
+                                )}&body=${encodeURIComponent(
+                                  `From: ${submittedData.name} (${submittedData.email})\n\n${submittedData.message}`
+                                )}`}
+                                className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-900 underline underline-offset-4"
+                              >
+                                <span>Open in Default Email App</span>
+                                <ArrowUpRight className="w-3.5 h-3.5" />
+                              </a>
+                            )}
                             <button
                               type="button"
                               onClick={() => setSubmittedData(null)}

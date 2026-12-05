@@ -57,26 +57,51 @@ export function Footer() {
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a
-                href={`mailto:${profileData.identity.email}`}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-white/15 text-xs font-medium text-white hover:border-[#C69D4B] hover:text-[#E4C886] transition-colors duration-200 max-w-full"
-              >
-                <Mail className="w-3.5 h-3.5 shrink-0" />
-                <span className="break-all sm:break-normal">
-                  {profileData.identity.email}
-                </span>
-              </a>
+              {profileData.identity.email ? (
+                <a
+                  href={`mailto:${profileData.identity.email}`}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-white/15 text-xs font-medium text-white hover:border-[#C69D4B] hover:text-[#E4C886] transition-colors duration-200 max-w-full"
+                >
+                  <Mail className="w-3.5 h-3.5 shrink-0" />
+                  <span className="break-all sm:break-normal">
+                    {profileData.identity.email}
+                  </span>
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  aria-disabled="true"
+                  title="Email address not configured for this sample template"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-white/15 text-xs font-medium text-white/75 cursor-default max-w-full"
+                >
+                  <Mail className="w-3.5 h-3.5 shrink-0" />
+                  <span>Email</span>
+                </button>
+              )}
 
-              <a
-                href={profileData.identity.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-white/15 text-xs font-medium text-white hover:border-[#C69D4B] hover:text-[#E4C886] transition-colors duration-200 whitespace-nowrap shrink-0"
-              >
-                <Linkedin className="w-3.5 h-3.5 shrink-0" />
-                <span>LinkedIn</span>
-                <ArrowUpRight className="w-3 h-3 opacity-70" />
-              </a>
+              {profileData.identity.linkedinUrl ? (
+                <a
+                  href={profileData.identity.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-white/15 text-xs font-medium text-white hover:border-[#C69D4B] hover:text-[#E4C886] transition-colors duration-200 whitespace-nowrap shrink-0"
+                >
+                  <Linkedin className="w-3.5 h-3.5 shrink-0" />
+                  <span>LinkedIn</span>
+                  <ArrowUpRight className="w-3 h-3 opacity-70" />
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  aria-disabled="true"
+                  title="LinkedIn link not configured for this sample template"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-white/15 text-xs font-medium text-white/75 cursor-default whitespace-nowrap shrink-0"
+                >
+                  <Linkedin className="w-3.5 h-3.5 shrink-0" />
+                  <span>LinkedIn</span>
+                  <ArrowUpRight className="w-3 h-3 opacity-50" />
+                </button>
+              )}
             </div>
           </motion.div>
 
@@ -225,15 +250,26 @@ export function Footer() {
             Academic Portfolio.
           </p>
 
-          <p className="text-center sm:text-right">
+          <p className="text-center sm:text-right leading-relaxed">
             Designed by{' '}
+            <a
+              href="https://rutuja-portfolio-oquf.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#E4C886] underline underline-offset-4 decoration-[#C69D4B]/50 hover:text-white hover:decoration-white transition-all duration-200 whitespace-nowrap"
+            >
+              Rutuja Kendre
+            </a>
+            <span aria-hidden="true" className="mx-2 text-white/40">
+              |
+            </span>
             <a
               href="https://dypcoeiincubationcentre.com/index.html"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#E4C886] font-medium underline underline-offset-4 decoration-[#C69D4B]/50 hover:text-white hover:decoration-white transition-all duration-200 inline-flex items-center gap-1"
+              className="font-semibold text-[#E4C886] underline underline-offset-4 decoration-[#C69D4B]/50 hover:text-white hover:decoration-white transition-all duration-200 whitespace-nowrap"
             >
-              <span>DYPCOEI Incubation Centre</span>
+              DYPCOEI Incubation Centre
             </a>
           </p>
         </motion.div>

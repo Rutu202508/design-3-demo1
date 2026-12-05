@@ -149,26 +149,51 @@ export function HomePage() {
                 className="mt-10 pt-7 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
               >
                 <div className="flex flex-wrap items-center gap-4">
-                  <a
-                    href={`mailto:${profileData.identity.email}`}
-                    className="inline-flex items-center gap-2 text-xs font-medium text-[#D5DCE6] hover:text-[#E4C886] transition-colors"
-                  >
-                    <Mail className="w-3.5 h-3.5 text-[#C69D4B]" />
-                    <span>{profileData.identity.email}</span>
-                  </a>
+                  {profileData.identity.email ? (
+                    <a
+                      href={`mailto:${profileData.identity.email}`}
+                      className="inline-flex items-center gap-2 text-xs font-medium text-[#D5DCE6] hover:text-[#E4C886] transition-colors"
+                    >
+                      <Mail className="w-3.5 h-3.5 text-[#C69D4B]" />
+                      <span>{profileData.identity.email}</span>
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      aria-disabled="true"
+                      title="Email address not configured for this sample template"
+                      className="inline-flex items-center gap-2 text-xs font-medium text-[#D5DCE6]/75 cursor-default"
+                    >
+                      <Mail className="w-3.5 h-3.5 text-[#C69D4B]" />
+                      <span>Official Email</span>
+                    </button>
+                  )}
                   <span aria-hidden="true" className="text-white/20">
                     |
                   </span>
-                  <a
-                    href={profileData.identity.linkedinUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#D5DCE6] hover:text-[#E4C886] transition-colors"
-                  >
-                    <Linkedin className="w-3.5 h-3.5 text-[#C69D4B]" />
-                    <span>LinkedIn Profile</span>
-                    <ArrowUpRight className="w-3 h-3" />
-                  </a>
+                  {profileData.identity.linkedinUrl ? (
+                    <a
+                      href={profileData.identity.linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#D5DCE6] hover:text-[#E4C886] transition-colors"
+                    >
+                      <Linkedin className="w-3.5 h-3.5 text-[#C69D4B]" />
+                      <span>LinkedIn Profile</span>
+                      <ArrowUpRight className="w-3 h-3" />
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      aria-disabled="true"
+                      title="LinkedIn profile not configured for this sample template"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#D5DCE6]/75 cursor-default"
+                    >
+                      <Linkedin className="w-3.5 h-3.5 text-[#C69D4B]" />
+                      <span>LinkedIn Profile</span>
+                      <ArrowUpRight className="w-3 h-3 opacity-60" />
+                    </button>
+                  )}
                 </div>
 
                 <span className="text-[11px] text-[#8E9BB0]">

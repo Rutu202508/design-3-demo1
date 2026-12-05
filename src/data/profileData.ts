@@ -155,8 +155,8 @@ export const profileData = {
       'Leading academic excellence through innovation, research, and transformative engineering education.',
     executiveSummary:
       'Academic leader, computer engineering scholar, and institutional architect with over two decades of teaching, funded research, and higher-education governance in Pune. Dedicated to bridging foundational engineering theory with industry-ready innovation and ethical leadership.',
-    email: 'aarav.deshmukh@example.com',
-    linkedinUrl: 'https://www.linkedin.com/in/your-profile/',
+    email: '',
+    linkedinUrl: '',
     officeHours: 'Monday to Friday, 10:00 AM – 5:00 PM IST',
     officeAddress:
       'Office of the Principal, Administrative Block, Vishwakarma Institute of Engineering & Technology, Kondhwa Academic Campus, Pune 411048',

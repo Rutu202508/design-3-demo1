@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, CheckCircle2, Layers, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { profileData, ProjectItem } from '../data/profileData';
@@ -27,6 +27,15 @@ const CATEGORIES: ProjectCategory[] = [
 export function ProjectsPage() {
   const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>('All');
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+
+  useEffect(() => {
+    if (!activeProject) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveProject(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeProject]);
 
   const filteredProjects = useMemo(() => {
     if (selectedCategory === 'All') return profileData.projects;

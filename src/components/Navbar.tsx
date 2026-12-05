@@ -100,25 +100,49 @@ export function Navbar() {
 
           {/* Zone 3: Contact Quick Icons + Official CV Action */}
           <div className="hidden xl:flex items-center gap-2.5 shrink-0">
-            <a
-              href={profileData.identity.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn Profile"
-              title="LinkedIn Profile"
-              className="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-[#0B1528]/15 text-[#0B1528] hover:border-[#C69D4B] hover:text-[#9E7828] transition-colors duration-200"
-            >
-              <Linkedin className="w-4 h-4" />
-            </a>
+            {profileData.identity.linkedinUrl ? (
+              <a
+                href={profileData.identity.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn Profile"
+                title="LinkedIn Profile"
+                className="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-[#0B1528]/15 text-[#0B1528] hover:border-[#C69D4B] hover:text-[#9E7828] transition-colors duration-200"
+              >
+                <Linkedin className="w-4 h-4" />
+              </a>
+            ) : (
+              <button
+                type="button"
+                aria-label="LinkedIn (Not configured)"
+                aria-disabled="true"
+                title="LinkedIn link not configured for this sample template"
+                className="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-[#0B1528]/15 text-[#0B1528]/60 cursor-default"
+              >
+                <Linkedin className="w-4 h-4" />
+              </button>
+            )}
 
-            <a
-              href={`mailto:${profileData.identity.email}`}
-              aria-label="Send Email"
-              title={`Email ${profileData.identity.email}`}
-              className="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-[#0B1528]/15 text-[#0B1528] hover:border-[#C69D4B] hover:text-[#9E7828] transition-colors duration-200"
-            >
-              <Mail className="w-4 h-4" />
-            </a>
+            {profileData.identity.email ? (
+              <a
+                href={`mailto:${profileData.identity.email}`}
+                aria-label="Send Email"
+                title={`Email ${profileData.identity.email}`}
+                className="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-[#0B1528]/15 text-[#0B1528] hover:border-[#C69D4B] hover:text-[#9E7828] transition-colors duration-200"
+              >
+                <Mail className="w-4 h-4" />
+              </a>
+            ) : (
+              <button
+                type="button"
+                aria-label="Email (Not configured)"
+                aria-disabled="true"
+                title="Email address not configured for this sample template"
+                className="w-9 h-9 inline-flex items-center justify-center rounded-lg border border-[#0B1528]/15 text-[#0B1528]/60 cursor-default"
+              >
+                <Mail className="w-4 h-4" />
+              </button>
+            )}
 
             <Link
               to="/cv"
@@ -239,22 +263,47 @@ export function Navbar() {
                 </Link>
 
                 <div className="grid grid-cols-2 gap-3">
-                  <a
-                    href={profileData.identity.linkedinUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg border border-[#0B1528]/20 bg-white text-[#0B1528] text-sm font-medium hover:border-[#C69D4B] transition-colors"
-                  >
-                    <Linkedin className="w-4 h-4" />
-                    <span>LinkedIn</span>
-                  </a>
-                  <a
-                    href={`mailto:${profileData.identity.email}`}
-                    className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg border border-[#0B1528]/20 bg-white text-[#0B1528] text-sm font-medium hover:border-[#C69D4B] transition-colors"
-                  >
-                    <Mail className="w-4 h-4" />
-                    <span>Email</span>
-                  </a>
+                  {profileData.identity.linkedinUrl ? (
+                    <a
+                      href={profileData.identity.linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg border border-[#0B1528]/20 bg-white text-[#0B1528] text-sm font-medium hover:border-[#C69D4B] transition-colors"
+                    >
+                      <Linkedin className="w-4 h-4" />
+                      <span>LinkedIn</span>
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      aria-disabled="true"
+                      title="LinkedIn link not configured for this sample template"
+                      className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg border border-[#0B1528]/15 bg-white text-[#0B1528]/60 text-sm font-medium cursor-default"
+                    >
+                      <Linkedin className="w-4 h-4" />
+                      <span>LinkedIn</span>
+                    </button>
+                  )}
+
+                  {profileData.identity.email ? (
+                    <a
+                      href={`mailto:${profileData.identity.email}`}
+                      className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg border border-[#0B1528]/20 bg-white text-[#0B1528] text-sm font-medium hover:border-[#C69D4B] transition-colors"
+                    >
+                      <Mail className="w-4 h-4" />
+                      <span>Email</span>
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      aria-disabled="true"
+                      title="Email address not configured for this sample template"
+                      className="inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg border border-[#0B1528]/15 bg-white text-[#0B1528]/60 text-sm font-medium cursor-default"
+                    >
+                      <Mail className="w-4 h-4" />
+                      <span>Email</span>
+                    </button>
+                  )}
                 </div>
               </div>
             </motion.aside>

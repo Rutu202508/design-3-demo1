@@ -93,16 +93,15 @@ export function downloadOfficialCvPdf(): void {
 
   doc.setFontSize(8.5);
   doc.setTextColor(220, 226, 236);
-  doc.text(
-    `Email: ${profileData.identity.email}   |   Location: ${profileData.identity.location}`,
-    marginX,
-    31.5
-  );
-  doc.text(
-    `LinkedIn: ${profileData.identity.linkedinUrl}`,
-    marginX,
-    36.5
-  );
+  const contactLine = profileData.identity.email
+    ? `Email: ${profileData.identity.email}   |   Location: ${profileData.identity.location}`
+    : `Location: ${profileData.identity.location}`;
+  doc.text(contactLine, marginX, 31.5);
+  if (profileData.identity.linkedinUrl) {
+    doc.text(`LinkedIn: ${profileData.identity.linkedinUrl}`, marginX, 36.5);
+  } else {
+    doc.text('Sample Demonstration Academic Curriculum Vitae', marginX, 36.5);
+  }
 
   cursorY = 52;
 

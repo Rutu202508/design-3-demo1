@@ -56,7 +56,11 @@ export function CvPreviewSection({ variant = 'light' }: CvPreviewSectionProps) {
                       />
                     </div>
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2 text-xs font-medium tracking-widest uppercase text-[#9E7828] dark:text-[#E4C886]">
+                      <div
+                        className={`flex items-center gap-2 text-xs font-medium tracking-widest uppercase ${
+                          isDark ? 'text-[#E4C886]' : 'text-[#9E7828]'
+                        }`}
+                      >
                         <FileText className="w-3.5 h-3.5 shrink-0" />
                         <span>Official Academic Dossier</span>
                       </div>
@@ -112,7 +116,11 @@ export function CvPreviewSection({ variant = 'light' }: CvPreviewSectionProps) {
 
               {/* Right Narrative & Dual Primary CV Actions */}
               <div className="lg:col-span-7">
-                <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#9E7828] mb-3">
+                <p
+                  className={`text-xs font-medium tracking-[0.2em] uppercase mb-3 ${
+                    isDark ? 'text-[#E4C886]' : 'text-[#9E7828]'
+                  }`}
+                >
                   Curriculum Vitae &amp; Credentials
                 </p>
                 <h2

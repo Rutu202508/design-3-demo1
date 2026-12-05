@@ -1,5 +1,5 @@
 import { Award, BadgeCheck, Mic, ShieldCheck } from 'lucide-react';
-import { profileData } from '../data/profileData';
+import { IMAGES, profileData } from '../data/profileData';
 import {
   PageShell,
   RevealBlock,
@@ -73,7 +73,7 @@ export function AchievementsPage() {
               <RevealBlock>
                 <div className="rounded-2xl overflow-hidden border border-[#E3DEC9] aspect-[4/3] mb-5">
                   <SafeImage
-                    src="/src/assets/images/keynote_symposium_1796309208077.jpg"
+                    src={IMAGES.keynote}
                     alt="Dr. Aarav Deshmukh delivering an academic keynote"
                     className="w-full h-full object-cover"
                   />
