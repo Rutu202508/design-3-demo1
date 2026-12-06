@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { ArrowUpRight, Download, Linkedin, Mail } from 'lucide-react';
+import { ArrowUpRight, Linkedin, Mail } from 'lucide-react';
 import { profileData } from '../data/profileData';
-import { downloadOfficialCvPdf } from '../utils/generateCvPdf';
 import { EASE_LUXURY } from './MotionPrimitives';
 
 const footerContainerVariants = {
@@ -228,14 +227,6 @@ export function Footer() {
               >
                 <span>View Official CV</span>
               </Link>
-              <button
-                type="button"
-                onClick={downloadOfficialCvPdf}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-white/20 text-white text-xs font-semibold hover:border-[#C69D4B] hover:text-[#E4C886] transition-colors duration-200 cursor-pointer"
-              >
-                <Download className="w-3.5 h-3.5 shrink-0" />
-                <span>Download Official CV (PDF)</span>
-              </button>
             </div>
           </motion.div>
         </div>
