@@ -155,15 +155,6 @@ export function Navbar() {
 
           {/* Mobile / Tablet / Compact Laptop Controls */}
           <div className="flex xl:hidden items-center gap-2 shrink-0">
-            <Link
-              to="/cv"
-              onClick={() => setSidebarOpen(false)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#0B1528] text-white text-xs font-semibold whitespace-nowrap shrink-0"
-            >
-              <FileText className="w-3.5 h-3.5 text-[#E4C886]" />
-              <span>CV</span>
-            </Link>
-
             <button
               type="button"
               onClick={() => setSidebarOpen((prev) => !prev)}
@@ -253,15 +244,6 @@ export function Navbar() {
               </nav>
 
               <div className="px-5 py-6 border-t border-[#0B1528]/10 flex flex-col gap-3 shrink-0 bg-[#F3EFE6]/60">
-                <Link
-                  to="/cv"
-                  onClick={() => setSidebarOpen(false)}
-                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-[#0B1528] text-white text-sm font-semibold hover:bg-[#182B4D] transition-colors"
-                >
-                  <FileText className="w-4 h-4 text-[#E4C886]" />
-                  <span>View &amp; Download Official CV</span>
-                </Link>
-
                 <div className="grid grid-cols-2 gap-3">
                   {profileData.identity.linkedinUrl ? (
                     <a

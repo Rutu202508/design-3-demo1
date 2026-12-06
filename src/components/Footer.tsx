@@ -197,14 +197,6 @@ export function Footer() {
                   Gallery
                 </Link>
               </li>
-              <li>
-                <Link
-                  to="/cv"
-                  className="inline-block hover:text-white hover:translate-x-0.5 transition-all duration-200"
-                >
-                  Official CV
-                </Link>
-              </li>
             </ul>
           </motion.div>
 
@@ -216,18 +208,10 @@ export function Footer() {
             <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-[#E4C886] mb-4">
               Academic Dossier
             </h3>
-            <p className="text-sm text-[#B7C2D4] leading-relaxed mb-4">
+            <p className="text-sm text-[#B7C2D4] leading-relaxed">
               Access the complete curriculum vitae and institutional profile for academic
               invitations and keynote engagements.
             </p>
-            <div className="flex flex-col gap-2.5">
-              <Link
-                to="/cv"
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-[#C69D4B] text-[#0B1528] text-xs font-semibold hover:bg-[#D4AF63] transition-colors duration-200"
-              >
-                <span>View Official CV</span>
-              </Link>
-            </div>
           </motion.div>
         </div>
 
