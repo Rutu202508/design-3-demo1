@@ -3,10 +3,9 @@ import { ArrowUpRight, CheckCircle2, Layers, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { profileData, ProjectItem } from '../data/profileData';
 import {
+  EASE_LUXURY,
   PageShell,
   RevealBlock,
-  StaggerGroup,
-  StaggerItem,
 } from '../components/MotionPrimitives';
 import { PageHeader } from '../components/PageHeader';
 import { SafeImage } from '../components/SafeImage';
@@ -78,11 +77,14 @@ export function ProjectsPage() {
                     type="button"
                     role="tab"
                     aria-selected={active}
-                    onClick={() => setSelectedCategory(category)}
-                    className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                    onClick={() => {
+                      setSelectedCategory(category);
+                      setActiveProject(null);
+                    }}
+                    className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-medium border transition-colors cursor-pointer whitespace-nowrap ${
                       active
-                        ? 'bg-[#0B1528] text-white'
-                        : 'bg-white border border-[#E3DEC9] text-[#333E52] hover:border-[#C69D4B]'
+                        ? 'bg-[#0B1528] border-[#0B1528] text-white'
+                        : 'bg-white border-[#E3DEC9] text-[#333E52] hover:border-[#C69D4B]'
                     }`}
                   >
                     {category}
@@ -92,10 +94,23 @@ export function ProjectsPage() {
             </div>
           </RevealBlock>
 
-          <StaggerGroup className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-            {filteredProjects.map((project) => (
-              <StaggerItem key={project.id}>
-                <article className="h-full flex flex-col rounded-2xl overflow-hidden bg-white border border-[#E3DEC9] hover:border-[#C69D4B] hover:-translate-y-1 transition-all duration-300 group">
+          <div
+            role="tabpanel"
+            aria-label={`${selectedCategory} projects`}
+            className="grid grid-cols-1 lg:grid-cols-2 gap-10"
+          >
+            {filteredProjects.map((project, idx) => (
+              <motion.article
+                key={`${selectedCategory}-${project.id}`}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.42,
+                  delay: idx * 0.06,
+                  ease: EASE_LUXURY,
+                }}
+                className="h-full flex flex-col rounded-2xl overflow-hidden bg-white border border-[#E3DEC9] hover:border-[#C69D4B] hover:-translate-y-1 transition-all duration-300 group"
+              >
                   <div className="aspect-[16/10] overflow-hidden bg-[#13223D]">
                     <SafeImage
                       src={project.image}
@@ -146,10 +161,9 @@ export function ProjectsPage() {
                       </button>
                     </div>
                   </div>
-                </article>
-              </StaggerItem>
+              </motion.article>
             ))}
-          </StaggerGroup>
+          </div>
         </div>
       </section>
 
