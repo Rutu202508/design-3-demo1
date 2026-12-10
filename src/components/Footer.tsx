@@ -228,17 +228,6 @@ export function Footer() {
           <p className="text-center sm:text-right leading-relaxed">
             Designed by{' '}
             <a
-              href="https://rutuja-portfolio-oquf.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-[#E4C886] underline underline-offset-4 decoration-[#C69D4B]/50 hover:text-white hover:decoration-white transition-all duration-200 whitespace-nowrap"
-            >
-              Rutuja Kendre
-            </a>
-            <span aria-hidden="true" className="mx-2 text-white/40">
-              |
-            </span>
-            <a
               href="https://dypcoeiincubationcentre.com/index.html"
               target="_blank"
               rel="noopener noreferrer"
